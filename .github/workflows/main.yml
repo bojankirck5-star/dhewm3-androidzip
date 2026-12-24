@@ -14,7 +14,7 @@ jobs:
           cd dhewm3*/android
           sh setup.sh
           cd project
-          sh gradlew assembleDebug
+          bash gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: doom3-apk
