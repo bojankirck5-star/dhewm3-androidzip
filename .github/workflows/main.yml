@@ -12,9 +12,13 @@ jobs:
       - run: |
           unzip -q dhewm3-android.zip
           cd dhewm3*/android
-          sh setup.sh
+          bash setup.sh
           cd project
-          bash gradlew assembleDebug
+          if ! bash gradlew assembleDebug > log.txt 2>&1; then
+            echo "===== ERRORES ====="
+            grep -m 10 -A3 -E "error:|error :|CMake Error|FAILED:" log.txt || tail -n 40 log.txt
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: doom3-apk
